@@ -1,0 +1,21 @@
+# Environment
+__pycache__/
+.venv/
+venv/
+env/
+.env
+
+# Data and Outputs
+data/
+*.tif
+*.ply
+*.xyz
+*.bin
+*.db
+*.json
+*.geojson
+!config.yaml
+!requirements.txt
+
+# Mac
+.DS_Store
