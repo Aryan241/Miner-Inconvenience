@@ -27,7 +27,11 @@ pip install -r requirements.txt
 
 # 3. Place drone images
 mkdir -p data/raw_imagery/2024-05-10/
-# Copy geotagged JPEGs/TIFFs into the above directory
+# Copy your own geotagged JPEGs/TIFFs into the above directory.
+# IF YOU DO NOT HAVE IMAGES YET, download a small sample dataset (e.g., ODM Brighton Beach) for testing:
+# wget https://github.com/OpenDroneMap/odm_data_brighton/archive/refs/heads/master.zip
+# unzip master.zip && mv odm_data_brighton-master/images/* data/raw_imagery/2024-05-10/
+# rm -rf master.zip odm_data_brighton-master
 
 # 4. Run the pipeline
 python3 pipeline_phase1.py --survey_date 2024-05-10 --gcp_file gcps.txt --dem_resolution 0.1
