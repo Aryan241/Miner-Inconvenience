@@ -192,13 +192,15 @@ def run_openmvs_dense(dense_dir):
     # Refine mesh
     run_command([
         "RefineMesh",
-        "scene_dense_mesh.mvs",
+        "-i", "scene_dense.mvs",
+        "-m", "scene_dense_mesh.ply",
     ], cwd=str(dense_dir))
 
     # Texture mesh (useful for orthomosaic generation)
     run_command([
         "TextureMesh",
-        "scene_dense_mesh_refine.mvs",
+        "-i", "scene_dense.mvs",
+        "-m", "scene_dense_refine.ply",
     ], cwd=str(dense_dir))
 
     return True
@@ -354,8 +356,8 @@ def main():
     with open(args.config, 'r') as f:
         config = yaml.safe_load(f)
 
-    raw_dir = Path(config['paths']['raw_imagery_dir']) / args.survey_date
-    proc_dir = Path(config['paths']['processed_dir']) / args.survey_date
+    raw_dir = Path(config['paths']['raw_imagery_dir']).resolve() / args.survey_date
+    proc_dir = Path(config['paths']['processed_dir']).resolve() / args.survey_date
 
     sparse_dir = proc_dir / "sparse"
     dense_dir = proc_dir / "dense"

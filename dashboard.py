@@ -12,9 +12,40 @@ Usage:
 import os
 import json
 import pandas as pd
+import numpy as np
 import streamlit as st
+import pydeck as pdk
+import rasterio
+import matplotlib.pyplot as plt
+import plotly.express as px
 
 st.set_page_config(page_title="DGMS Compliance Dashboard", layout="wide")
+
+def plot_raster(raster_path, title, scatter_df=None, cmap='terrain'):
+    if not os.path.exists(raster_path):
+        st.warning(f"Raster {raster_path} not found.")
+        return
+    
+    try:
+        with rasterio.open(raster_path) as src:
+            img = src.read(1)
+            # Handle nodata
+            if src.nodata is not None:
+                img = np.where(img == src.nodata, np.nan, img)
+            
+            fig, ax = plt.subplots(figsize=(10, 6))
+            cax = ax.imshow(img, cmap=cmap, extent=(src.bounds.left, src.bounds.right, src.bounds.bottom, src.bounds.top))
+            fig.colorbar(cax, ax=ax, shrink=0.7)
+            ax.set_title(title)
+            
+            if scatter_df is not None and not scatter_df.empty:
+                if 'x' in scatter_df.columns and 'y' in scatter_df.columns:
+                    ax.scatter(scatter_df['x'], scatter_df['y'], c='red', s=100, marker='X', label='Violations')
+                    ax.legend()
+                    
+            st.pyplot(fig)
+    except Exception as e:
+        st.error(f"Failed to plot raster: {e}")
 
 def load_json(filepath):
     if os.path.exists(filepath):
@@ -48,6 +79,7 @@ def main():
             st.write(f"**Centerline Length:** {flags_data.get('centerline_length_m', 0)} m")
             
             violations = flags_data.get('violations', [])
+            df_viol = None
             if violations:
                 st.error(f"⚠️ {len(violations)} DGMS Violations Detected")
                 
@@ -66,6 +98,8 @@ def main():
                 st.bar_chart(summary)
             else:
                 st.success("✅ No violations detected on the haul road.")
+                
+            plot_raster(flags_data.get('survey_dem', ''), "Haul Road Safety Analysis", df_viol)
                 
             with st.expander("Raw Cross-Section Data"):
                 st.dataframe(pd.DataFrame(flags_data.get('cross_sections', [])))
@@ -94,7 +128,10 @@ def main():
                     
                 st.dataframe(df_pond, use_container_width=True)
             else:
+                df_pond = None
                 st.success("✅ No significant ponding zones identified.")
+                
+            plot_raster("ponding_risk_map.tif", "Hydrology Ponding Risk Map", df_pond, cmap="Blues")
         else:
             st.warning("No ponding report found. Run Phase 3 first.")
 
@@ -130,6 +167,20 @@ def main():
                         df_slope['z'] = df_slope['centroid'].apply(lambda l: l.get('z') if isinstance(l, dict) else None)
                         df_slope = df_slope.drop(columns=['centroid', 'cell'])
                     st.dataframe(df_slope, use_container_width=True)
+                    
+                    # Add Plotly 3D Visualization (Cartesian)
+                    st.subheader("3D Slope Violations")
+                    fig = px.scatter_3d(
+                        df_slope, 
+                        x='x', y='y', z='z', 
+                        color='face_angle_deg',
+                        hover_data=['violation'],
+                        labels={'face_angle_deg': 'Face Angle (°)'},
+                        title="Steep Face Centroids in 3D Space",
+                        color_continuous_scale="Reds"
+                    )
+                    fig.update_traces(marker=dict(size=8))
+                    st.plotly_chart(fig, use_container_width=True)
                 else:
                     st.success("✅ All face/dump angles are within DGMS limits.")
             else:

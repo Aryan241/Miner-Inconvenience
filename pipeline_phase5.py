@@ -131,9 +131,19 @@ def load_point_cloud(path):
             return np.array(mesh.vertices)
         else:
             raise ValueError("No vertices found in mesh file.")
-    except ImportError:
-        raise ImportError("trimesh is required to load PLY/OBJ files. "
-                          "Install with: pip install trimesh")
+    except Exception as e:
+        print(f"  WARNING: Failed to load point cloud: {e}")
+        try:
+            import open3d as o3d
+            print(f"  Trying open3d for {path}...")
+            pcd = o3d.io.read_point_cloud(str(path))
+            if not pcd.is_empty():
+                return np.asarray(pcd.points)
+            else:
+                raise ValueError("open3d loaded empty point cloud")
+        except ImportError:
+            print("  open3d is not installed. Skipping slope analysis...")
+            return np.array([])
 
 
 def fit_plane_ransac(points, max_iterations=100, distance_threshold=0.1):
@@ -199,6 +209,8 @@ def analyze_slope_angles(point_cloud_path, rules, grid_size=5.0,
     """
     points = load_point_cloud(point_cloud_path)
     print(f"  Loaded {len(points)} points.")
+    if len(points) == 0:
+        return [], []
 
     bench_face_max = rules['slope_angles']['bench_face_max_deg']
     dump_slope_max = rules['slope_angles']['dump_slope_max_deg']

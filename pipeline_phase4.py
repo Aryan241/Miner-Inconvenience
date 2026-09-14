@@ -76,7 +76,8 @@ def main():
         
         # Load flags
         with open(args.flags_file, 'r') as f:
-            flags_data = json.load(f)
+            report_data = json.load(f)
+            flags_data = report_data.get('violations', [])
             
         print(f"Inserting {len(flags_data)} flags from {args.flags_file}...")
         inserted_count = insert_flags(cursor, args.survey_epoch, flags_data)
