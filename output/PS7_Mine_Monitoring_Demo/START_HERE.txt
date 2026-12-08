@@ -1,0 +1,18 @@
+PS7 mine monitoring proof of concept
+
+Extract the archive and open demo_report.html in a browser.
+Read PS7_METHODOLOGY.txt for the methods, evidence and pilot inputs.
+Follow the five road stations, example threshold comparison and survey change.
+Replay minute 10 for the example alert, minute 12 for a late reading,
+and minute 20 for a stale reading.
+
+To rerun Phase 2 from the source repository, supply later.tif as --dem,
+road_mask.tif as --road_mask_in, road_alignment.geojson as --road_centerline,
+and example_rules.yaml as --config. Write outputs to a separate directory.
+
+Run validate_roads.py with that report as --report and
+synthetic_road_reference.csv as --reference. Expect five matched widths,
+four matched grade intervals and zero error on these generated inputs.
+
+The surveys and sump readings are synthetic. Field assessment requires
+independent survey evidence and site-approved rules.

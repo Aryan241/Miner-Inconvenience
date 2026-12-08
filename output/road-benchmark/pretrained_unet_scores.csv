@@ -1,0 +1,6 @@
+panel,predicted_pixels,reference_pixels,intersection,union
+1,8365,0,0,8365
+2,276,8163,276,8163
+3,0,36687,0,36687
+4,0,37697,0,37697
+5,0,43000,0,43000

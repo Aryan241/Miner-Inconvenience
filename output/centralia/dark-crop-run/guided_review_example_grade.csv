@@ -1,0 +1,15 @@
+layer_id,route_id,source_dem,horizontal_crs,station_m,easting_m,northing_m,elevation_m,grade_start_m,absolute_grade_pct,status,photo_review_source
+f24b7769b3975f26122e54a044301d1346c1ec826411701b887a41f48820614b,1,output/centralia/dark-crop-run/dem.tif,EPSG:6339,0,511843.0,5178919.572,74.871,,,grade_unavailable,manual_confirmation
+f24b7769b3975f26122e54a044301d1346c1ec826411701b887a41f48820614b,1,output/centralia/dark-crop-run/dem.tif,EPSG:6339,10,511852.752,5178920.172,75.476,0,6.06,terrain_screening,manual_confirmation
+f24b7769b3975f26122e54a044301d1346c1ec826411701b887a41f48820614b,1,output/centralia/dark-crop-run/dem.tif,EPSG:6339,20,511861.744,5178915.902,76.235,10,7.59,terrain_screening,manual_confirmation
+f24b7769b3975f26122e54a044301d1346c1ec826411701b887a41f48820614b,1,output/centralia/dark-crop-run/dem.tif,EPSG:6339,30,511871.337,5178914.175,76.98,20,7.44,terrain_screening,manual_confirmation
+f24b7769b3975f26122e54a044301d1346c1ec826411701b887a41f48820614b,1,output/centralia/dark-crop-run/dem.tif,EPSG:6339,40,511881.337,5178914.175,77.675,30,6.95,terrain_screening,manual_confirmation
+f24b7769b3975f26122e54a044301d1346c1ec826411701b887a41f48820614b,1,output/centralia/dark-crop-run/dem.tif,EPSG:6339,50,511890.839,5178912.942,78.423,40,7.49,terrain_screening,manual_confirmation
+f24b7769b3975f26122e54a044301d1346c1ec826411701b887a41f48820614b,1,output/centralia/dark-crop-run/dem.tif,EPSG:6339,60,511900.569,5178911.776,79.181,50,7.58,terrain_screening,manual_confirmation
+f24b7769b3975f26122e54a044301d1346c1ec826411701b887a41f48820614b,1,output/centralia/dark-crop-run/dem.tif,EPSG:6339,70,511910.179,5178910.577,79.96,60,7.79,terrain_screening,manual_confirmation
+f24b7769b3975f26122e54a044301d1346c1ec826411701b887a41f48820614b,1,output/centralia/dark-crop-run/dem.tif,EPSG:6339,80,511919.931,5178909.977,80.749,70,7.89,terrain_screening,manual_confirmation
+f24b7769b3975f26122e54a044301d1346c1ec826411701b887a41f48820614b,1,output/centralia/dark-crop-run/dem.tif,EPSG:6339,90,511929.931,5178909.977,81.518,80,7.68,terrain_screening,manual_confirmation
+f24b7769b3975f26122e54a044301d1346c1ec826411701b887a41f48820614b,1,output/centralia/dark-crop-run/dem.tif,EPSG:6339,100,511939.682,5178910.577,82.139,90,6.21,terrain_screening,manual_confirmation
+f24b7769b3975f26122e54a044301d1346c1ec826411701b887a41f48820614b,1,output/centralia/dark-crop-run/dem.tif,EPSG:6339,110,511949.682,5178910.577,82.845,100,7.07,terrain_screening,manual_confirmation
+f24b7769b3975f26122e54a044301d1346c1ec826411701b887a41f48820614b,1,output/centralia/dark-crop-run/dem.tif,EPSG:6339,120,511959.248,5178909.529,83.548,110,7.03,terrain_screening,manual_confirmation
+f24b7769b3975f26122e54a044301d1346c1ec826411701b887a41f48820614b,1,output/centralia/dark-crop-run/dem.tif,EPSG:6339,130,511967.944,5178906.379,83.939,120,3.91,terrain_screening,manual_confirmation

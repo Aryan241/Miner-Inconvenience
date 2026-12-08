@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthetic mine demonstration</title>
+<style>
+body {max-width: 52rem; margin: 2rem auto; padding: 0 1rem;
+font: 1rem/1.55 system-ui, sans-serif; color: #182b34; background: #f6fafb}
+table {border-collapse: collapse; width: 100%; background: white}
+th, td {padding: .55rem; border-bottom: 1px solid #cedde2; text-align: left}
+section {margin: 2rem 0}
+output {display: block; margin-top: .75rem; font-weight: 600}
+canvas {display: block; max-width: 100%; height: auto;}
+</style>
+<main>
+<h1>Synthetic mine demonstration</h1>
+<p>Generated survey surfaces and a supplied road mask.</p>
+<section><h2>Survey plan</h2>
+<canvas id="plan" width="615" height="360" role="img"
+ aria-label="Synthetic mine plan showing the road, five measurement stations, sump, cut and fill"></canvas>
+<p>Grey: haul road · White dots: measurement stations · Blue: sump ·
+Orange: cut · Green: fill. North is up. Each cell is one metre.</p></section>
+<section><h2>Haul-road measurements</h2>
+<table><thead><tr><th>Chainage</th><th>Sampled width</th><th>Grade from prior station</th></tr></thead>
+<tbody><tr><td>0.0 m</td><td>6.00 m</td><td>Unavailable</td></tr><tr><td>10.0 m</td><td>6.00 m</td><td>5.0%</td></tr><tr><td>20.0 m</td><td>6.00 m</td><td>5.0%</td></tr><tr><td>30.0 m</td><td>6.00 m</td><td>5.0%</td></tr><tr><td>40.0 m</td><td>6.00 m</td><td>5.0%</td></tr></tbody></table></section>
+<section><h2>Example width assessment</h2>
+<p>At 0 m chainage the measured width is 6 m.
+The configured example minimum is 21.5 m. Status: <strong>Indeterminate</strong>.</p>
+<p>This run uses synthetic inputs and an unreviewed site rule. The JSON report records
+the configuration fingerprint and reasons the check is indeterminate.</p></section>
+<section><h2>Change between surveys</h2>
+<p>Cut 6.0 m³ · Fill 12.0 m³ ·
+Net +6.0 m³</p>
+<p>Unchanged reference area: 20 cells ·
+Vertical bias 0.000 m · RMSE 0.000 m</p></section>
+<section><h2>Sump replay</h2>
+<p>Observation source: Simulated readings</p>
+<p>demo-sump-01 · Terrain depression volume 50.0 m³</p>
+<p>Example inspection level: 1.50 m. Readings older than 5 minutes expire.</p>
+<label for="minute">Replay position</label> <select id="minute"><option value="0">0.000 min</option><option value="1">5.000 min</option><option value="2">10.000 min</option><option value="3">12.000 min</option><option value="4">20.000 min</option></select>
+<output id="state" aria-live="polite"></output></section>
+<section><h2>Demo files</h2>
+<ul>
+<li><a href="demo_report.json">Measurements and rule evidence (JSON)</a></li>
+<li><a href="earlier.tif">Earlier survey (GeoTIFF)</a></li>
+<li><a href="later.tif">Later survey (GeoTIFF)</a></li>
+<li><a href="later_change_map.tif">Elevation change (GeoTIFF)</a></li>
+<li><a href="stable_mask.tif">Unchanged reference area (GeoTIFF)</a></li>
+<li><a href="road_mask.tif">Road surface mask (GeoTIFF)</a></li>
+<li><a href="road_alignment.geojson">Road centreline (survey-grid coordinates)</a></li>
+<li><a href="example_rules.yaml">Example rule configuration (YAML)</a></li>
+<li><a href="synthetic_road_reference.csv">Known fixture widths and grades (CSV)</a></li>
+</ul></section>
+</main>
+<script>
+const plan = {"cells": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]], "stations": [[0.5, 5.0], [10.5, 5.0], [20.5, 5.0], [30.5, 5.0], [40.5, 5.0]]};
+const ctx = document.getElementById("plan").getContext("2d");
+const colors = ["#e8eee4", "#495966", "#2374ac", "#c36021", "#308054"];
+const cell = 15;
+plan.cells.forEach((row, y) => row.forEach((value, x) => {
+    ctx.fillStyle = colors[value];
+    ctx.fillRect(x * cell, y * cell, cell, cell);
+}));
+plan.stations.forEach(([x, y]) => {
+    ctx.beginPath();
+    ctx.arc(x * cell, y * cell, 4, 0, 2 * Math.PI);
+    ctx.fillStyle = "#fff";
+    ctx.fill();
+});
+const readings = [{"elapsed_min": 0, "water_level_m": 0.4, "last_observed_min": 0, "ignored_readings": 0}, {"elapsed_min": 5, "water_level_m": 1.0, "last_observed_min": 5, "ignored_readings": 0}, {"elapsed_min": 10, "water_level_m": 1.7, "last_observed_min": 10, "ignored_readings": 0}, {"elapsed_min": 12, "water_level_m": 1.7, "last_observed_min": 10, "ignored_readings": 1}, {"elapsed_min": 20, "water_level_m": null, "last_observed_min": 10, "ignored_readings": 1}];
+const minute = document.getElementById("minute");
+const state = document.getElementById("state");
+function renderReading() {
+    const reading = readings[Number(minute.value)];
+    const level = reading.water_level_m;
+    state.textContent = level === null ? "No fresh water-level reading"
+        : level.toFixed(2) + " m · " + (level >= 1.5
+            ? "Example inspection threshold reached" : "Below example inspection threshold");
+    if (reading.last_observed_min !== null) {
+        state.textContent += " · Last observation at minute " + reading.last_observed_min
+            + " · " + reading.ignored_readings + " older or duplicate readings ignored";
+    }
+}
+minute.addEventListener("change", renderReading);
+renderReading();
+</script></html>

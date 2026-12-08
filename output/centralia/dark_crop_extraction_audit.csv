@@ -1,0 +1,13 @@
+scene,method,coverage_pct_at_5m,supported_pct_at_5m,unsupported_m
+dark,"25 m minimum, 2 m overlap",28.58,35.64,113.19
+dark,"25 m minimum, 0 m overlap",28.58,35.64,113.19
+dark,"15 m minimum, 2 m overlap",28.58,35.64,113.19
+dark,"15 m minimum, 0 m overlap",28.58,35.64,113.19
+dark,"8 m minimum, 2 m overlap",28.58,35.64,113.19
+dark,"8 m minimum, 0 m overlap",28.58,35.64,113.19
+clear,"25 m minimum, 2 m overlap",100.0,100.0,0.0
+clear,"25 m minimum, 0 m overlap",100.0,100.0,0.0
+clear,"15 m minimum, 2 m overlap",100.0,100.0,0.0
+clear,"15 m minimum, 0 m overlap",100.0,100.0,0.0
+clear,"8 m minimum, 2 m overlap",100.0,100.0,0.0
+clear,"8 m minimum, 0 m overlap",100.0,100.0,0.0

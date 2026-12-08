@@ -1,0 +1,5 @@
+scene,baseline_candidates,baseline_total_m,refined_candidates,refined_total_m
+Water,0,0,0,0
+Bare ground,1,58.5,0,0
+Vegetation,1,41.29,1,36.96
+Visible bend,3,255.09,4,421.01

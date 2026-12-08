@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeat terrain surveys</title>
+<style>
+body{font:1rem/1.5 system-ui,sans-serif;color:#16333e;background:#f1f5f4;margin:0}
+main{max-width:900px;padding:1.5rem;margin:auto}canvas{width:100%;height:auto;display:block;background:#e1eceb;border-radius:8px}
+.controls{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+label{display:grid;gap:.3rem}select,input{font:inherit}a{color:#005875}
+</style>
+</head>
+<body>
+<main>
+<h1>Compare repeat terrain surveys</h1>
+<p>Utah Geological Survey landslide data, October 2018 and June 2019. Both meshes use the same coordinates and viewing scale. Each date shows the terrain covered by that survey.</p>
+<div class="controls">
+<label>Survey date<select id="epoch"><option value="earlier">30 October 2018</option><option value="later">11 June 2019</option></select></label>
+<label>View direction<input id="rotation" type="range" min="-180" max="180" value="-28"></label>
+</div>
+<canvas id="terrain" width="900" height="620" role="img" aria-label="Terrain elevation rendered from the selected survey"></canvas>
+<p>Heights are shown at the same scale as horizontal distances. The preview uses a 4 m mesh and an elevation colour ramp shared by both dates.</p>
+<p>Use the separate change map for shared coverage. Provisional terrain checks found elevation differences of up to about 0.51 m at the 95th percentile, depending on the check area.</p>
+<p><a href="change_preview.png">View apparent elevation change</a> · <a href="registration_check.json">Read alignment checks</a> · <a href="mesh_epochs.json">Download mesh metadata</a></p>
+<p><a href="https://doi.org/10.5069/G9P26W70">2018 survey</a> · <a href="https://doi.org/10.5069/G9B56GV1">2019 survey</a></p>
+</main>
+<script src="mesh_epochs.js"></script>
+<script src="terrain-review.js"></script>
+</body>
+</html>

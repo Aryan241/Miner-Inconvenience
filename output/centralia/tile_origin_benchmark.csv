@@ -1,0 +1,11 @@
+scene,tile_origin_px,coverage_pct_at_5m,supported_pct_at_5m,unsupported_m
+dark,0,28.58,35.64,113.19
+dark,48,39.65,48.3,71.62
+dark,96,34.15,44.39,81.82
+dark,144,46.84,55.36,77.19
+dark,all_mean,27.33,35.34,101.48
+clear,0,100.0,100.0,0.0
+clear,48,100.0,100.0,0.0
+clear,96,100.0,100.0,0.0
+clear,144,100.0,100.0,0.0
+clear,all_mean,100.0,100.0,0.0

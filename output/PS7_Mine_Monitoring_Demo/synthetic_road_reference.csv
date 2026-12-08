@@ -1,0 +1,6 @@
+station_m,width_m,grade_start_m,grade_pct
+0,6,,
+10,6,0,5
+20,6,10,5
+30,6,20,5
+40,6,30,5

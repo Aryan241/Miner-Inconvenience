@@ -1,0 +1,56 @@
+PS7 Mine Monitoring
+Pre-NDA methodology and proof of concept
+
+The pilot covers one opencast haul-road route, one sump, and one face
+or waste dump. The demo uses a generated 1 m elevation grid, two survey
+epochs, a road mask and centreline, and a simulated water-level stream.
+
+1. Survey preparation
+Use an accepted GeoTIFF or reconstruct overlapping photographs using COLMAP
+for sparse geometry and OpenMVS for dense reconstruction. The current
+registration path uses surveyed camera centres in projected metres.
+Ground-target observations require a separate survey-controlled adjustment.
+Check the horizontal reference, vertical datum, units and coverage. Compare
+the elevation model with independent checkpoints before using it in the pilot.
+
+2. Haul-road measurements
+Place cross-sections perpendicular to the reviewed centreline. Sample each
+side until it leaves the reviewed road mask, estimate the edge between the
+last inside and first outside samples, and sum the two offsets. Calculate
+grade as absolute elevation change divided by horizontal chainage between
+recorded endpoints. Leave grades unmeasured when sampled coverage is missing.
+Record measurements, thresholds, rule settings and review status. Compare
+against field widths and grades using the same edge convention and intervals.
+
+3. Monsoon inspection and sump monitoring
+Compute spill levels using Priority-Flood and use terrain flow routing to
+screen potential depressions. Use drainage inventory and site inspection
+to assess culverts and outlets. Replay water levels by arrival time, retain
+the newest observation, and mark stale readings. A threshold crossing is an
+inspection prompt. Storm-specific flood estimates require a separate hydraulic
+assessment with structure, rainfall and field data.
+
+4. Face and dump survey change
+Check agreement on reviewed unchanged ground. Compare the two surveys on a
+common grid and inside the reviewed boundary. Sum positive and negative
+elevation differences separately, multiplied by cell area. Report common
+coverage, cut, fill, net change and the effect of any selected noise threshold.
+Use 3D surface comparison for steep faces where the grid cannot describe the
+geometry adequately. Slope measurements support geotechnical review.
+
+Evidence in this package
+The road CLI reproduced five 6 m widths and four 5% grades against known
+fixture dimensions. The volume fixture yields 6 m3 of cut and 12 m3 of fill.
+The sump fixture shows an inspection threshold crossing, an older arrival
+that leaves the latest state intact, and expiration after a freshness window.
+These are controlled software tests. Client accuracy and operating thresholds
+will be evaluated using independent measurements and site review.
+
+First post-NDA inputs and acceptance
+Request one survey package with its reference and independent checkpoints,
+road edges and a centreline with surveyed sections, the applicable rules and
+fleet context, a sump inventory and timestamped level log, and a second
+survey of the selected face or dump. Agree width and grade error tolerances,
+minimum usable coverage, sensor freshness and the inspection workflow before
+testing. Deliver measured errors, coverage gaps and evidence-linked findings
+for review by the survey and safety teams.

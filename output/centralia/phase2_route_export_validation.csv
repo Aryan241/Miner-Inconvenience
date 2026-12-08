@@ -1,0 +1,13 @@
+export,corridor,reference_m,within_5m_m,coverage_pct,false_turn_area_line_m,exported_lines
+combined_phase2_candidates.geojson,Southern,163.96,149.74,91.33,86.53,20
+combined_phase2_candidates.geojson,Curved,350.02,270.08,77.16,86.53,20
+combined_phase2_candidates.geojson,Dark stretch,128.98,0.0,0.0,86.53,20
+refined_candidates.geojson,Southern,163.96,163.25,99.57,0.0,33
+refined_candidates.geojson,Curved,350.02,278.16,79.47,0.0,33
+refined_candidates.geojson,Dark stretch,128.98,78.81,61.1,0.0,33
+refined_candidates_compact.geojson,Southern,163.96,163.25,99.57,0.0,30
+refined_candidates_compact.geojson,Curved,350.02,278.16,79.47,0.0,30
+refined_candidates_compact.geojson,Dark stretch,128.98,78.81,61.1,0.0,30
+full_scene_contrast_candidates.geojson,Southern,163.96,163.25,99.57,0.0,53
+full_scene_contrast_candidates.geojson,Curved,350.02,278.16,79.47,0.0,53
+full_scene_contrast_candidates.geojson,Dark stretch,128.98,122.11,94.67,0.0,53

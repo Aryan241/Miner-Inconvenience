@@ -1,0 +1,16 @@
+rank,length_rank,fraction_supported_by_both,corridor,cumulative_reference_covered_pct
+2,8,0.995,Southern,0.0
+2,8,0.995,Curved,0.0
+2,8,0.995,Dark stretch,0.0
+3,6,0.984,Southern,99.44
+3,6,0.984,Curved,0.0
+3,6,0.984,Dark stretch,0.0
+5,2,0.978,Southern,99.44
+5,2,0.978,Curved,68.89
+5,2,0.978,Dark stretch,10.33
+10,4,0.887,Southern,99.57
+10,4,0.887,Curved,79.47
+10,4,0.887,Dark stretch,61.1
+30,17,0.059,Southern,99.57
+30,17,0.059,Curved,79.47
+30,17,0.059,Dark stretch,61.1

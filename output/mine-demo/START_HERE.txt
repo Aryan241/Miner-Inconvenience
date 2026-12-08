@@ -1,0 +1,26 @@
+PS7 mine monitoring proof of concept
+
+Extract the whole archive and open demo_report.html in a browser.
+The walkthrough runs offline and uses synthetic survey geometry and simulated
+sump data. The rule settings shown are examples pending site review.
+
+1. Survey plan and haul road. Follow the five measurement stations on the plan.
+   The fixture is 6 m wide, with a 5% grade between stations.
+2. Example width assessment. Inspect the measured width, configured threshold,
+   and indeterminate result. Open the JSON for the configuration fingerprint.
+3. Surface change. The generated surveys contain 6 m³ of cut and 12 m³ of fill.
+   The 20 unchanged reference cells agree between the generated surfaces.
+4. Sump replay. Minute 10 reaches the example inspection level. At minute 12
+   the display retains the newer reading when an older one arrives late.
+   At minute 20 the last reading has expired.
+
+The linked GeoTIFFs contain the two generated surveys, their elevation
+difference, the unchanged-ground mask and the road mask. The centreline
+coordinates use the same projected metre grid as the synthetic survey
+(EPSG:32643). Run Phase 2 from the source repository with later.tif as
+--dem, road_mask.tif as --road_mask_in and road_alignment.geojson as
+--road_centerline. Pass example_rules.yaml as --config to reproduce the
+example settings. Put output files in a separate working directory.
+
+For a field pilot, repeat the checks using independent survey checkpoints,
+reviewed road boundaries, site-approved criteria and a timestamped sump log.

@@ -1,0 +1,53 @@
+============================================================
+Phase 2: DGMS Haul-Road Rule Engine
+============================================================
+
+DEM: output/centralia/dark-crop-run/context-75/dem.tif
+  Shape: (319, 464)
+  CRS: EPSG:6339
+  Pixel size: 0.600 × 0.600 m
+
+[1/5] Resolving road surface...
+  Centerline length: 194.5 m (102 vertices)
+  Centerline length: 99.5 m (55 vertices)
+  Centerline length: 37.6 m (21 vertices)
+  Centerline length: 8.5 m (6 vertices)
+  Centerline length: 6.7 m (5 vertices)
+  Centerline length: 153.5 m (82 vertices)
+  Centerline length: 69.8 m (37 vertices)
+  Centerline length: 18.4 m (10 vertices)
+  Exported 5 candidate routes to output/centralia/dark-crop-run/context-75/candidates.geojson
+  Road mask saved to output/centralia/dark-crop-run/context-75/mask.tif
+
+[2/5] Establishing centerline...
+  Skeleton: 6284 pixels
+  Centerline length: 257.6 m (134 vertices)
+  Centerline saved to output/centralia/dark-crop-run/context-75/centerline.geojson
+
+[3/5] Sampling cross-sections...
+  Sampled 26 cross-sections at 10.0m intervals
+
+[4/5] Computing sight distances at curves...
+
+[5/5] Running DGMS compliance checks...
+
+============================================================
+Analysis complete.
+  Road source:            inferred_from_rgb:output/centralia/site-calibrated/centralia_unet.pth
+  Cross-sections sampled: 26
+  FLAGGED (breaches):     0
+  INDETERMINATE:          119
+  COMPLIANT:              0
+  Report:                 output/centralia/dark-crop-run/context-75/screening.json
+  Road mask:              output/centralia/dark-crop-run/context-75/mask.tif
+  Centerline:             output/centralia/dark-crop-run/context-75/centerline.geojson
+============================================================
+
+  Screening only: survey_orientation_and_scale_unverified, image_road_boundaries_unverified, site_rule_applicability_unverified
+
+Results by check:
+  berm_height_left       INDETERMINATE  26
+  berm_height_right      INDETERMINATE  26
+  corner_visibility      INDETERMINATE  24
+  gradient               INDETERMINATE  23
+  haul_road_width        INDETERMINATE  20

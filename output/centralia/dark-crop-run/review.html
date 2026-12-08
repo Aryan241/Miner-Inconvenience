@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centralia dark-road review</title>
+<style>
+:root{color-scheme:light;font:16px/1.55 system-ui,sans-serif;color:#142c38;background:#eff4f4}
+main{max-width:940px;margin:auto;padding:32px 20px 64px}h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.05}
+section{background:white;border:1px solid #c8d8db;border-radius:12px;padding:clamp(14px,4vw,32px);margin:24px 0}
+figure{margin:18px 0}img{max-width:100%;height:auto;border-radius:5px}figcaption{font-size:.9rem;color:#314e5a}
+a{color:#00576b}td,th{text-align:left;padding:.55rem;border-bottom:1px solid #d5e1e3}table{border-collapse:collapse}
+canvas{width:100%;height:auto;background:#dce7e8}
+.review-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:14px 0}
+.review-controls label{display:grid;gap:4px}.review-controls select,.review-controls button{font:inherit;padding:6px}
+</style>
+<main>
+<header>
+<p><a href="../road-review.html">Centralia survey review</a></p>
+<h1>Review the dark-road retry</h1>
+<p>The retry added one candidate in the selected road area. The map highlights your selected line in yellow. Cyan shows the original candidates. Purple shows the contrast candidate when it is unselected.</p>
+</header>
+<section id="candidate-review">
+<h2>Inspect route candidates</h2>
+<p>Select a route to highlight it. Record how it looks in the photo. Download the CSV to save your decisions, then use Open saved decisions to resume later.</p>
+<div class="review-controls">
+<label>Review order <select id="review-order">
+<option value="length">Original candidates first</option>
+<option value="coverage" selected>Contrast retry first</option>
+</select></label>
+<label>Route <select id="review-route"></select></label>
+<label>Photo review <select id="review-decision">
+<option value="">Unreviewed</option>
+<option value="visible_road">Follows a visible road</option>
+<option value="needs_correction">Needs correction</option>
+<option value="unclear">Unclear from imagery</option>
+</select></label>
+<button id="review-download" type="button">Download decisions</button>
+<label>Open saved decisions <input type="file" id="review-import" accept=".csv,text/csv"></label>
+</div>
+<p id="review-import-status" role="status"></p>
+<p id="review-progress" aria-live="polite"></p>
+<canvas id="review-map" role="img" aria-label="Centralia aerial image with selected route highlighted in yellow and contrast retry shown in purple"></canvas>
+</section>
+<p>To bring decisions from the original dark-road crop, run the review carryover command on the original and expanded layers, then open the resulting CSV here.</p>
+<p><a href="targeted_contrast_candidates.geojson">Download candidate GeoJSON</a> · <a href="targeted_contrast_benchmark.json">See comparison against the photo trace</a></p>
+</main>
+<script src="review_routes.js"></script>
+<script src="../route-review.js"></script>
+</html>

@@ -1,0 +1,240 @@
+I20261208 02:50:48.919645 0x16b99b000 feature_extraction.cc:498] === Feature extraction ===
+I20261208 02:50:48.920437 0x16bc57000 sift.cc:765] Creating SIFT CPU feature extractor
+I20261208 02:50:48.920474 0x16bdfb000 sift.cc:765] Creating SIFT CPU feature extractor
+I20261208 02:50:48.920438 0x16bd6f000 sift.cc:765] Creating SIFT CPU feature extractor
+I20261208 02:50:48.920439 0x16bce3000 sift.cc:765] Creating SIFT CPU feature extractor
+I20261208 02:50:52.509889 0x16be87000 feature_extraction.cc:270] Processed file [1/24]
+I20261208 02:50:52.510243 0x16be87000 feature_extraction.cc:273]   Name:            025.jpg
+I20261208 02:50:52.510409 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:50:52.510554 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:50:52.510701 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:50:52.510851 0x16be87000 feature_extraction.cc:294]   Features:        16330 (SIFT)
+I20261208 02:50:52.541181 0x16be87000 feature_extraction.cc:270] Processed file [2/24]
+I20261208 02:50:52.541467 0x16be87000 feature_extraction.cc:273]   Name:            026.jpg
+I20261208 02:50:52.541615 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:50:52.541751 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:50:52.541888 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:50:52.542025 0x16be87000 feature_extraction.cc:294]   Features:        16582 (SIFT)
+I20261208 02:50:52.590130 0x16be87000 feature_extraction.cc:270] Processed file [3/24]
+I20261208 02:50:52.590436 0x16be87000 feature_extraction.cc:273]   Name:            028.jpg
+I20261208 02:50:52.590600 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:50:52.590744 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:50:52.590885 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:50:52.591024 0x16be87000 feature_extraction.cc:294]   Features:        16734 (SIFT)
+I20261208 02:50:52.622126 0x16be87000 feature_extraction.cc:270] Processed file [4/24]
+I20261208 02:50:52.622391 0x16be87000 feature_extraction.cc:273]   Name:            027.jpg
+I20261208 02:50:52.622558 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:50:52.622695 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:50:52.622842 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:50:52.623000 0x16be87000 feature_extraction.cc:294]   Features:        16570 (SIFT)
+I20261208 02:50:55.956627 0x16be87000 feature_extraction.cc:270] Processed file [5/24]
+I20261208 02:50:55.956997 0x16be87000 feature_extraction.cc:273]   Name:            029.jpg
+I20261208 02:50:55.957163 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:50:55.957304 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:50:55.957440 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:50:55.957579 0x16be87000 feature_extraction.cc:294]   Features:        16474 (SIFT)
+I20261208 02:50:56.239098 0x16be87000 feature_extraction.cc:270] Processed file [6/24]
+I20261208 02:50:56.239398 0x16be87000 feature_extraction.cc:273]   Name:            030.jpg
+I20261208 02:50:56.239556 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:50:56.239695 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:50:56.239839 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:50:56.239977 0x16be87000 feature_extraction.cc:294]   Features:        11004 (SIFT)
+I20261208 02:50:56.260804 0x16be87000 feature_extraction.cc:270] Processed file [7/24]
+I20261208 02:50:56.261083 0x16be87000 feature_extraction.cc:273]   Name:            031.jpg
+I20261208 02:50:56.261232 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:50:56.261407 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:50:56.261560 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:50:56.261691 0x16be87000 feature_extraction.cc:294]   Features:        11071 (SIFT)
+I20261208 02:50:56.606171 0x16be87000 feature_extraction.cc:270] Processed file [8/24]
+I20261208 02:50:56.606500 0x16be87000 feature_extraction.cc:273]   Name:            032.jpg
+I20261208 02:50:56.606648 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:50:56.606786 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:50:56.606921 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:50:56.607057 0x16be87000 feature_extraction.cc:294]   Features:        13356 (SIFT)
+I20261208 02:50:59.700759 0x16be87000 feature_extraction.cc:270] Processed file [9/24]
+I20261208 02:50:59.701083 0x16be87000 feature_extraction.cc:273]   Name:            035.jpg
+I20261208 02:50:59.701235 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:50:59.701373 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:50:59.701509 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:50:59.701645 0x16be87000 feature_extraction.cc:294]   Features:        9977 (SIFT)
+I20261208 02:50:59.783464 0x16be87000 feature_extraction.cc:270] Processed file [10/24]
+I20261208 02:50:59.783787 0x16be87000 feature_extraction.cc:273]   Name:            036.jpg
+I20261208 02:50:59.783936 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:50:59.784078 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:50:59.784214 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:50:59.784351 0x16be87000 feature_extraction.cc:294]   Features:        12988 (SIFT)
+I20261208 02:50:59.898961 0x16be87000 feature_extraction.cc:270] Processed file [11/24]
+I20261208 02:50:59.899285 0x16be87000 feature_extraction.cc:273]   Name:            033.jpg
+I20261208 02:50:59.899435 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:50:59.899571 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:50:59.899709 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:50:59.899845 0x16be87000 feature_extraction.cc:294]   Features:        13072 (SIFT)
+I20261208 02:50:59.948348 0x16be87000 feature_extraction.cc:270] Processed file [12/24]
+I20261208 02:50:59.948625 0x16be87000 feature_extraction.cc:273]   Name:            034.jpg
+I20261208 02:50:59.948770 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:50:59.948906 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:50:59.949039 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:50:59.949174 0x16be87000 feature_extraction.cc:294]   Features:        11817 (SIFT)
+I20261208 02:51:02.928693 0x16be87000 feature_extraction.cc:270] Processed file [13/24]
+I20261208 02:51:02.929049 0x16be87000 feature_extraction.cc:273]   Name:            037.jpg
+I20261208 02:51:02.929196 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:51:02.929334 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:51:02.929473 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:51:02.929610 0x16be87000 feature_extraction.cc:294]   Features:        13625 (SIFT)
+I20261208 02:51:03.092061 0x16be87000 feature_extraction.cc:270] Processed file [14/24]
+I20261208 02:51:03.092379 0x16be87000 feature_extraction.cc:273]   Name:            038.jpg
+I20261208 02:51:03.092525 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:51:03.092662 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:51:03.092840 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:51:03.093007 0x16be87000 feature_extraction.cc:294]   Features:        15010 (SIFT)
+I20261208 02:51:03.296744 0x16be87000 feature_extraction.cc:270] Processed file [15/24]
+I20261208 02:51:03.297047 0x16be87000 feature_extraction.cc:273]   Name:            039.jpg
+I20261208 02:51:03.297253 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:51:03.297384 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:51:03.297497 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:51:03.297608 0x16be87000 feature_extraction.cc:294]   Features:        9632 (SIFT)
+I20261208 02:51:03.359943 0x16be87000 feature_extraction.cc:270] Processed file [16/24]
+I20261208 02:51:03.360253 0x16be87000 feature_extraction.cc:273]   Name:            040.jpg
+I20261208 02:51:03.360394 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:51:03.360532 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:51:03.360667 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:51:03.360803 0x16be87000 feature_extraction.cc:294]   Features:        10083 (SIFT)
+I20261208 02:51:06.366881 0x16be87000 feature_extraction.cc:270] Processed file [17/24]
+I20261208 02:51:06.367204 0x16be87000 feature_extraction.cc:273]   Name:            041.jpg
+I20261208 02:51:06.367352 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:51:06.367492 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:51:06.367627 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:51:06.367763 0x16be87000 feature_extraction.cc:294]   Features:        9689 (SIFT)
+I20261208 02:51:06.493566 0x16be87000 feature_extraction.cc:270] Processed file [18/24]
+I20261208 02:51:06.493878 0x16be87000 feature_extraction.cc:273]   Name:            042.jpg
+I20261208 02:51:06.494021 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:51:06.494158 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:51:06.494293 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:51:06.494428 0x16be87000 feature_extraction.cc:294]   Features:        15828 (SIFT)
+I20261208 02:51:06.589522 0x16be87000 feature_extraction.cc:270] Processed file [19/24]
+I20261208 02:51:06.589848 0x16be87000 feature_extraction.cc:273]   Name:            044.jpg
+I20261208 02:51:06.589997 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:51:06.590141 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:51:06.590288 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:51:06.590431 0x16be87000 feature_extraction.cc:294]   Features:        14326 (SIFT)
+I20261208 02:51:06.603750 0x16be87000 feature_extraction.cc:270] Processed file [20/24]
+I20261208 02:51:06.604081 0x16be87000 feature_extraction.cc:273]   Name:            043.jpg
+I20261208 02:51:06.604235 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:51:06.604373 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:51:06.604513 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:51:06.604657 0x16be87000 feature_extraction.cc:294]   Features:        15118 (SIFT)
+I20261208 02:51:09.507681 0x16be87000 feature_extraction.cc:270] Processed file [21/24]
+I20261208 02:51:09.508059 0x16be87000 feature_extraction.cc:273]   Name:            045.jpg
+I20261208 02:51:09.508218 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:51:09.508354 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:51:09.508484 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:51:09.508627 0x16be87000 feature_extraction.cc:294]   Features:        13257 (SIFT)
+I20261208 02:51:09.519968 0x16be87000 feature_extraction.cc:270] Processed file [22/24]
+I20261208 02:51:09.520188 0x16be87000 feature_extraction.cc:273]   Name:            046.jpg
+I20261208 02:51:09.520330 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:51:09.520459 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:51:09.520586 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:51:09.520711 0x16be87000 feature_extraction.cc:294]   Features:        12384 (SIFT)
+I20261208 02:51:09.564604 0x16be87000 feature_extraction.cc:270] Processed file [23/24]
+I20261208 02:51:09.564859 0x16be87000 feature_extraction.cc:273]   Name:            047.jpg
+I20261208 02:51:09.564980 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:51:09.565089 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:51:09.565196 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:51:09.565304 0x16be87000 feature_extraction.cc:294]   Features:        11961 (SIFT)
+I20261208 02:51:09.679012 0x16be87000 feature_extraction.cc:270] Processed file [24/24]
+I20261208 02:51:09.679310 0x16be87000 feature_extraction.cc:273]   Name:            048.jpg
+I20261208 02:51:09.679464 0x16be87000 feature_extraction.cc:282]   Dimensions:      1500 x 1000
+I20261208 02:51:09.679567 0x16be87000 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261208 02:51:09.679674 0x16be87000 feature_extraction.cc:289]   Focal Length:    1800.00px
+I20261208 02:51:09.679768 0x16be87000 feature_extraction.cc:294]   Features:        13531 (SIFT)
+I20261208 02:51:09.689316 0x16b99b000 timer.cc:90] Elapsed time: 0.346 [minutes]
+I20261208 02:51:10.280543 0x16d533000 feature_matching.cc:196] === Feature matching & geometric verification ===
+I20261208 02:51:10.281501 0x16d763000 sift.cc:1686] Creating SIFT CPU feature matcher
+I20261208 02:51:10.281512 0x16d6d7000 sift.cc:1686] Creating SIFT CPU feature matcher
+I20261208 02:51:10.281504 0x16d64b000 sift.cc:1686] Creating SIFT CPU feature matcher
+I20261208 02:51:10.281508 0x16d5bf000 sift.cc:1686] Creating SIFT CPU feature matcher
+I20261208 02:51:10.282453 0x16d533000 pairing.cc:179] Generating exhaustive image pairs...
+I20261208 02:51:10.282564 0x16d533000 pairing.cc:212] Processing block [1/1, 1/1]
+I20261208 02:51:42.639466 0x16d533000 feature_matching.cc:218] in 32.357s
+I20261208 02:51:42.639718 0x16d533000 timer.cc:90] Elapsed time: 0.539 [minutes]
+I20261208 02:51:43.156814 0x1f7a81300 incremental_pipeline.cc:353] Loading database
+I20261208 02:51:43.157907 0x1f7a81300 database_cache.cc:73] Loading rigs...
+I20261208 02:51:43.158044 0x1f7a81300 database_cache.cc:83]  1 in 0.000s
+I20261208 02:51:43.158143 0x1f7a81300 database_cache.cc:91] Loading cameras...
+I20261208 02:51:43.158241 0x1f7a81300 database_cache.cc:109]  1 in 0.000s
+I20261208 02:51:43.158331 0x1f7a81300 database_cache.cc:117] Loading frames...
+I20261208 02:51:43.158460 0x1f7a81300 database_cache.cc:127]  24 in 0.000s
+I20261208 02:51:43.158552 0x1f7a81300 database_cache.cc:135] Loading matches...
+I20261208 02:51:43.160184 0x1f7a81300 database_cache.cc:140]  96 in 0.002s
+I20261208 02:51:43.160289 0x1f7a81300 database_cache.cc:148] Loading images...
+I20261208 02:51:43.166449 0x1f7a81300 database_cache.cc:245]  24 in 0.006s (connected 24, loaded 24)
+I20261208 02:51:43.166643 0x1f7a81300 database_cache.cc:259] Loading pose priors...
+I20261208 02:51:43.166770 0x1f7a81300 database_cache.cc:267]  0 in 0.000s
+I20261208 02:51:43.166882 0x1f7a81300 database_cache.cc:275] Building correspondence graph...
+I20261208 02:51:43.196639 0x1f7a81300 database_cache.cc:304]  in 0.030s (ignored 0)
+I20261208 02:51:43.196895 0x1f7a81300 timer.cc:90] Elapsed time: 0.001 [minutes]
+I20261208 02:51:43.201728 0x1f7a81300 incremental_pipeline.cc:465] Finding good initial image pair
+I20261208 02:51:43.477592 0x1f7a81300 incremental_pipeline.cc:492] Registering initial image pair #2 and #7
+I20261208 02:51:43.490671 0x1f7a81300 incremental_pipeline.cc:510] Global bundle adjustment
+I20261208 02:51:43.578615 0x1f7a81300 incremental_pipeline.cc:620] Registering image #5 (num_reg_frames=2)
+I20261208 02:51:43.578764 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 1861 / 12571 points
+I20261208 02:51:43.829099 0x1f7a81300 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261208 02:51:43.899792 0x1f7a81300 incremental_pipeline.cc:620] Registering image #3 (num_reg_frames=3)
+I20261208 02:51:43.899974 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 6431 / 12962 points
+I20261208 02:51:44.287724 0x1f7a81300 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261208 02:51:44.520974 0x1f7a81300 incremental_pipeline.cc:620] Registering image #4 (num_reg_frames=4)
+I20261208 02:51:44.521073 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 7680 / 11650 points
+I20261208 02:51:44.929452 0x1f7a81300 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261208 02:51:45.123648 0x1f7a81300 incremental_pipeline.cc:620] Registering image #1 (num_reg_frames=5)
+I20261208 02:51:45.123757 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 8138 / 11147 points
+I20261208 02:51:46.077031 0x1f7a81300 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261208 02:51:46.400486 0x1f7a81300 incremental_pipeline.cc:620] Registering image #6 (num_reg_frames=6)
+I20261208 02:51:46.400684 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 5043 / 8112 points
+I20261208 02:51:46.713501 0x1f7a81300 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261208 02:51:47.089800 0x1f7a81300 incremental_pipeline.cc:620] Registering image #8 (num_reg_frames=7)
+I20261208 02:51:47.089981 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 3887 / 9078 points
+I20261208 02:51:47.344409 0x1f7a81300 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261208 02:51:48.644046 0x1f7a81300 incremental_pipeline.cc:620] Registering image #11 (num_reg_frames=8)
+I20261208 02:51:48.644239 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 3071 / 9304 points
+I20261208 02:51:48.913579 0x1f7a81300 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261208 02:51:49.379647 0x1f7a81300 incremental_pipeline.cc:620] Registering image #12 (num_reg_frames=9)
+I20261208 02:51:49.379839 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 3124 / 8278 points
+I20261208 02:51:49.556242 0x1f7a81300 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261208 02:51:50.056232 0x1f7a81300 incremental_pipeline.cc:620] Registering image #9 (num_reg_frames=10)
+I20261208 02:51:50.056449 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 2814 / 6602 points
+I20261208 02:51:50.294793 0x1f7a81300 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261208 02:51:50.907569 0x1f7a81300 incremental_pipeline.cc:620] Registering image #10 (num_reg_frames=11)
+I20261208 02:51:50.907749 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 1547 / 6962 points
+I20261208 02:51:51.036207 0x1f7a81300 incremental_pipeline.cc:620] Registering image #13 (num_reg_frames=12)
+I20261208 02:51:51.036403 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 1045 / 8819 points
+I20261208 02:51:51.133102 0x1f7a81300 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261208 02:51:51.857224 0x1f7a81300 incremental_pipeline.cc:620] Registering image #14 (num_reg_frames=13)
+I20261208 02:51:51.857399 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 2004 / 9134 points
+I20261208 02:51:52.001725 0x1f7a81300 incremental_pipeline.cc:620] Registering image #15 (num_reg_frames=14)
+I20261208 02:51:52.001949 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 2706 / 7975 points
+I20261208 02:51:52.170453 0x1f7a81300 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261208 02:51:52.865578 0x1f7a81300 incremental_pipeline.cc:620] Registering image #16 (num_reg_frames=15)
+I20261208 02:51:52.865697 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 3165 / 8213 points
+I20261208 02:51:53.025728 0x1f7a81300 incremental_pipeline.cc:620] Registering image #17 (num_reg_frames=16)
+I20261208 02:51:53.025831 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 2951 / 7698 points
+I20261208 02:51:53.187658 0x1f7a81300 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261208 02:51:54.755146 0x1f7a81300 incremental_pipeline.cc:620] Registering image #18 (num_reg_frames=17)
+I20261208 02:51:54.755245 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 2344 / 10339 points
+I20261208 02:51:54.858860 0x1f7a81300 incremental_pipeline.cc:620] Registering image #20 (num_reg_frames=18)
+I20261208 02:51:54.858967 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 2379 / 11141 points
+I20261208 02:51:54.980779 0x1f7a81300 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261208 02:51:56.622739 0x1f7a81300 incremental_pipeline.cc:620] Registering image #19 (num_reg_frames=19)
+I20261208 02:51:56.622849 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 3929 / 10589 points
+I20261208 02:51:56.900871 0x1f7a81300 incremental_pipeline.cc:620] Registering image #21 (num_reg_frames=20)
+I20261208 02:51:56.900998 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 3721 / 8932 points
+I20261208 02:51:57.067408 0x1f7a81300 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261208 02:51:58.128966 0x1f7a81300 incremental_pipeline.cc:620] Registering image #22 (num_reg_frames=21)
+I20261208 02:51:58.129068 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 3139 / 7036 points
+I20261208 02:51:58.360448 0x1f7a81300 incremental_pipeline.cc:620] Registering image #23 (num_reg_frames=22)
+I20261208 02:51:58.360604 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 1776 / 4614 points
+I20261208 02:51:58.448698 0x1f7a81300 incremental_pipeline.cc:620] Registering image #24 (num_reg_frames=23)
+I20261208 02:51:58.448804 0x1f7a81300 incremental_pipeline.cc:623] => Image sees 1211 / 2696 points
+I20261208 02:51:58.524815 0x1f7a81300 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261208 02:51:59.602105 0x1f7a81300 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261208 02:51:59.808176 0x1f7a81300 incremental_pipeline.cc:826] Keeping successful reconstruction
+I20261208 02:51:59.839507 0x1f7a81300 timer.cc:90] Elapsed time: 0.277 [minutes]

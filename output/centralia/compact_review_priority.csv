@@ -1,0 +1,16 @@
+candidates_reviewed,corridor,reference_covered_pct,candidate_length_m
+2,Southern,0.0,869.0
+2,Curved,68.89,869.0
+2,Dark stretch,0.0,869.0
+3,Southern,0.0,1267.58
+3,Curved,79.47,1267.58
+3,Dark stretch,0.0,1267.58
+5,Southern,92.66,1973.59
+5,Curved,79.47,1973.59
+5,Dark stretch,61.1,1973.59
+10,Southern,99.57,3101.2
+10,Curved,79.47,3101.2
+10,Dark stretch,61.1,3101.2
+30,Southern,99.57,4457.38
+30,Curved,79.47,4457.38
+30,Dark stretch,61.1,4457.38

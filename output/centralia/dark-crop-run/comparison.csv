@@ -1,0 +1,5 @@
+input_context,trace_covered_pct,trace_missed_m,candidate_m_beyond_5m_of_trace
+30 m,28.58,92.12,113.19
+75 m,44.62,71.43,69.26
+120 m,31.63,88.18,97.13
+full scene,61.1,50.17,105.7

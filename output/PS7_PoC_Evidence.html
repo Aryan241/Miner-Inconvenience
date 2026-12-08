@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS7 mine digital twin proof of concept</title>
+<style>
+body{margin:0;background:#f0f5f4;color:#16333d;font:16px/1.55 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:28px 20px 48px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1}
+section{background:white;border:1px solid #c6d9d8;border-radius:8px;margin:18px 0;padding:20px 24px}
+section h2{margin-top:0}a{color:#005570}li{margin:.45rem 0}
+@media print{body{background:white}section{break-inside:avoid;border:none;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>PS7 mine digital twin proof of concept</h1>
+<p>The prototype turns mine survey inputs into a 3D terrain view, road measurement records, drainage inspection candidates, and face or dump survey outputs. The examples use public survey data where available and controlled fixtures for software behaviour that needs site inputs.</p>
+</header>
+<section>
+<h2>Survey input and 3D updates</h2>
+<p>COLMAP reconstructed 39,801 points from 24 gravel-pit photos. Video ingestion extracted 24 timestamped frames from a test clip made with those photos. Both runs produced local terrain meshes using an assumed flight height. Two published surveys of a Utah landslide also demonstrate switching between terrain dates in a common coordinate frame.</p>
+<p>For the pilot, test actual flight footage and check dense, georeferenced survey outputs against independent field checkpoints.</p>
+<p><a href="gravel-mine-screening/reconstruction/model_summary.txt">Photo reconstruction</a> · <a href="gravel-mine-screening/reconstruction/video_fixture/frames.csv">Video frame manifest</a> · <a href="waste-dump/terrain_review.html">Repeat-survey viewer</a></p>
+</section>
+<section>
+<h2>Haul-road identification and checks</h2>
+<p>The Centralia detector recovered the full 207 m photo-traced reference within 5 m on a held-out crop and 96.8% within 2 m. Dark roads and transfer to other imagery were harder. The prototype supports photo review, a targeted contrast retry, and a guided trace when correction is needed.</p>
+<p>With supplied photo-traced edges and an alignment, the software measured 16 road widths and 15 grade intervals. A comparison against the same edges in vector form checks the sampling method. The Centralia outcomes remain indeterminate. After the NDA, confirm road use, usable edges, field widths and grades, fleet dimensions and applicable rules before evaluating exceptions.</p>
+<p>A controlled software test used the same 6 m wide, 5% grade road with two sets of illustrative thresholds. Phase 2 produced pass and flag outcomes as expected. Removing rule-review evidence caused the same measurements to be reported as indeterminate.</p>
+<p><a href="centralia/road-review.html">Road review and detection benchmarks</a> · <a href="centralia/reviewed-measurements/measurements.png">Width transects</a> · <a href="centralia/reviewed-measurements/screening.json">Real-data screening record</a> · <a href="mine-demo/rule_outcomes.json">Controlled rule outcomes</a></p>
+</section>
+<section>
+<h2>Monsoon preparedness</h2>
+<p>Terrain screening found one depression intersecting the same reviewed road corridor. Its maximum depth below the estimated spill level was 0.124 m, with the same result under two tested crop extents. A simulated sump log demonstrates an inspection threshold crossing, rejection of an older late arrival, and expiry of a stale reading.</p>
+<p>In the pilot, check the depression against drainage records and field observations, including hidden culverts. Connect the replay workflow to timestamped sump observations and agree the inspection threshold and freshness window.</p>
+<p><a href="centralia/monsoon/reviewed-road/depression_map.png">Drainage inspection map</a> · <a href="centralia/monsoon/reviewed-road/context_comparison.json">Terrain extent comparison</a> · <a href="mine-demo/demo_report.html">Sump sensor replay</a></p>
+</section>
+<section>
+<h2>Working faces and waste dumps</h2>
+<p>Centralia provides mapped steep areas and an illustrative toe-to-crest section. The Utah landslide analogue demonstrates elevation differencing over 15.1 hectares of shared survey coverage. Three provisional check areas had 95th-percentile absolute elevation differences of 0.35–0.51 m.</p>
+<p>For the pilot, use reviewed face and dump boundaries and independent stable-ground checks. Steep or occluded geometry may need oblique capture and direct 3D surface comparison. The terrain examples support geometry review and do not establish slope stability.</p>
+<p><a href="centralia/steep_areas.geojson">Mapped slope areas</a> · <a href="centralia/face-example/profile.png">Face section</a> · <a href="waste-dump/change_preview.png">Apparent change map</a> · <a href="waste-dump/registration_check.json">Registration checks</a></p>
+</section>
+<footer>
+<p>Centralia imagery and elevation data are from OSMRE and Surdex via OpenTopography, CC BY 4.0. The Utah landslide surveys are from the Utah Geological Survey via OpenTopography.</p>
+<p><a href="https://portal.opentopography.org/raster?opentopoID=OTSDEM.112024.6339.1">Centralia survey</a> · <a href="https://doi.org/10.5069/G9P26W70">2018 Utah survey</a> · <a href="https://doi.org/10.5069/G9B56GV1">2019 Utah survey</a> · <a href="https://dgms.gov.in/writereaddata/UploadFile/Gazette_notification_of_diferrent_Standards_and_Forms_under_CMR-2017.pdf#page=33">DGMS coal haul-road order</a></p>
+</footer>
+</main>
+</body>
+</html>

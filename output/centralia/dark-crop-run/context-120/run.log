@@ -1,0 +1,60 @@
+============================================================
+Phase 2: DGMS Haul-Road Rule Engine
+============================================================
+
+DEM: output/centralia/dark-crop-run/context-120/dem.tif
+  Shape: (469, 614)
+  CRS: EPSG:6339
+  Pixel size: 0.600 × 0.600 m
+
+[1/5] Resolving road surface...
+  Centerline length: 236.7 m (127 vertices)
+  Centerline length: 135.8 m (70 vertices)
+  Centerline length: 130.3 m (69 vertices)
+  Centerline length: 101.1 m (54 vertices)
+  Centerline length: 16.4 m (10 vertices)
+  Centerline length: 11.4 m (7 vertices)
+  Centerline length: 7.8 m (5 vertices)
+  Centerline length: 9.5 m (6 vertices)
+  Centerline length: 6.4 m (5 vertices)
+  Centerline length: 4.8 m (4 vertices)
+  Centerline length: 5.4 m (4 vertices)
+  Centerline length: 206.2 m (112 vertices)
+  Centerline length: 108.3 m (59 vertices)
+  Centerline length: 104.6 m (56 vertices)
+  Centerline length: 81.1 m (43 vertices)
+  Exported 7 candidate routes to output/centralia/dark-crop-run/context-120/candidates.geojson
+  Road mask saved to output/centralia/dark-crop-run/context-120/mask.tif
+
+[2/5] Establishing centerline...
+  Skeleton: 11558 pixels
+  Centerline length: 406.0 m (210 vertices)
+  Centerline saved to output/centralia/dark-crop-run/context-120/centerline.geojson
+
+[3/5] Sampling cross-sections...
+  Sampled 41 cross-sections at 10.0m intervals
+
+[4/5] Computing sight distances at curves...
+
+[5/5] Running DGMS compliance checks...
+
+============================================================
+Analysis complete.
+  Road source:            inferred_from_rgb:output/centralia/site-calibrated/centralia_unet.pth
+  Cross-sections sampled: 41
+  FLAGGED (breaches):     0
+  INDETERMINATE:          194
+  COMPLIANT:              0
+  Report:                 output/centralia/dark-crop-run/context-120/screening.json
+  Road mask:              output/centralia/dark-crop-run/context-120/mask.tif
+  Centerline:             output/centralia/dark-crop-run/context-120/centerline.geojson
+============================================================
+
+  Screening only: survey_orientation_and_scale_unverified, image_road_boundaries_unverified, site_rule_applicability_unverified
+
+Results by check:
+  berm_height_left       INDETERMINATE  41
+  berm_height_right      INDETERMINATE  41
+  corner_visibility      INDETERMINATE  39
+  gradient               INDETERMINATE  38
+  haul_road_width        INDETERMINATE  35

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>DGMS Compliance Automation Pipeline - Project Details</title>
+</head>
+<body>
+    <h1>Topic</h1>
+    <p><strong>Automated Drone-Based Safety Compliance and Metrology Pipeline for Opencast Mines (DGMS Standards)</strong></p>
+
+    <h1>Problem Statement</h1>
+    <p>Ensuring compliance with the Directorate General of Mines Safety (DGMS) regulations (specifically the Coal Mines Regulations, CMR 2017) in active opencast mines is currently a highly manual, slow, and reactive process. Surveyors and safety officers must physically access hazardous terrain to manually measure haul road widths, safety berm heights, gradient slopes, and highwall bench angles.</p>
+    <p>This traditional approach introduces severe risks: it exposes personnel to active mining traffic and landslide zones, suffers from low measurement frequency (often only weekly or monthly), and relies on sparse data points that fail to capture the continuous nature of the mine topology. By the time a critical violation—such as a washed-out berm or an over-steepened cliff face—is identified and reported, an accident involving heavy earth-moving machinery (HEMM) may have already occurred. There is a critical need for an automated, proactive system that leverages aerial drone surveys to generate high-fidelity digital twins of the mine, autonomously extract geometric features, identify non-compliant hazards, and permanently log these safety audits without human intervention.</p>
+
+    <h1>How We Are Tackling It (The Technical Solution)</h1>
+    <p>We are solving this by building an end-to-end, fully automated **Metrology Pipeline** that ingests raw drone imagery and outputs persistent, actionable safety intelligence. The system is broken down into five distinct phases, moving from raw data to 3D reconstruction, feature extraction, hydrological simulation, and finally, database auditing and visualization.</p>
+
+    <h2>Phase 1: 3D Photogrammetry & MVS (Multi-View Stereo)</h2>
+    <ul>
+        <li><strong>Goal:</strong> Convert 2D drone images into a millimeter-accurate 3D digital twin (Dense Point Cloud) and a Digital Elevation Model (DEM).</li>
+        <li><strong>Technologies Used:</strong> 
+            <ul>
+                <li><strong>COLMAP:</strong> An open-source Structure-from-Motion (SfM) engine used for feature extraction (SIFT), exhaustive feature matching, and sparse 3D reconstruction. We utilize the CUDA-enabled build to leverage Nvidia GPUs, massively accelerating the matching process.</li>
+                <li><strong>GCP Alignment (colmap model_aligner):</strong> We ingest Ground Control Points (RTK GPS data) to apply a highly accurate similarity transform, ensuring all 3D coordinates reflect true, physical real-world meters rather than arbitrary camera units.</li>
+                <li><strong>OpenMVS:</strong> Used for dense point cloud generation, mesh reconstruction, and refinement. It takes the sparse COLMAP output and densely estimates depth maps to create a continuous 3D surface.</li>
+                <li><strong>SciPy & Rasterio:</strong> We use <em>scipy.interpolate.griddata</em> to rasterize the dense 3D point cloud onto a uniform grid, creating the Digital Elevation Model (DEM) GeoTIFF, which serves as the foundational data structure for all downstream topological analysis.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>Phase 2: Haul Road Safety Rule Engine</h2>
+    <ul>
+        <li><strong>Goal:</strong> Autonomously locate haul roads in the DEM, measure their dimensions at regular intervals, and evaluate them against DGMS CMR 2017 rules.</li>
+        <li><strong>Technologies Used:</strong>
+            <ul>
+                <li><strong>NumPy & Scikit-Image:</strong> We compute the mathematical gradient (slope) of the DEM. We apply morphological operations (erosion/dilation) and Connected Component Analysis to segment flat terrain, identifying the haul road surface.</li>
+                <li><strong>NetworkX & Shapely:</strong> The segmented road is <em>skeletonized</em> into a 1-pixel-wide line. This skeleton is converted into a mathematical Graph (NetworkX), allowing us to find the longest continuous path, which is cast into a Shapely LineString representing the exact Road Centerline.</li>
+                <li><strong>Orthogonal Ray-Casting:</strong> At 10-meter intervals along the centerline, the algorithm calculates the tangent vector, rotates it 90 degrees to get the normal vector, and casts rays outward. It walks pixel-by-pixel across the DEM to measure the exact road width and detects sudden elevation spikes at the edges to measure the height of safety berms.</li>
+                <li><strong>Compliance Engine:</strong> All extracted metrics are checked against parameterized configurations (e.g., road width >= 3x largest vehicle width + 5m; berm height >= 1.0x tire diameter). Violations are packaged into structured JSON.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>Phase 3: Hydrology & Monsoon Simulation</h2>
+    <ul>
+        <li><strong>Goal:</strong> Identify high-risk "ponding zones" where water will accumulate during rainfall, creating sinking hazards for dump trucks.</li>
+        <li><strong>Technologies Used:</strong>
+            <ul>
+                <li><strong>Priority-Flood Algorithm (Depression Filling):</strong> We simulate water filling every sink/pit in the DEM until it can overflow. By subtracting the original DEM from the filled DEM, we obtain a precise map of potential water depth.</li>
+                <li><strong>D8 Flow Direction & Topological Sort:</strong> We built highly optimized, vectorized NumPy matrices to calculate the steepest downhill direction for every pixel. We use topological sorting (BFS graph traversal) to compute "flow accumulation"—tracking exactly how many uphill pixels drain into any given point.</li>
+                <li><strong>Risk Ranking:</strong> By intersecting the ponding depths with the Phase 2 road mask, we isolate water pooling exclusively on active roads. These zones are ranked by risk, factoring in total water volume and upstream catchment size.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>Phase 4: Audit Database & Persistent Storage</h2>
+    <ul>
+        <li><strong>Goal:</strong> Maintain a permanent, queryable ledger of every safety violation for historical auditing and regulatory compliance.</li>
+        <li><strong>Technologies Used:</strong>
+            <ul>
+                <li><strong>PostgreSQL + PostGIS:</strong> An enterprise-grade relational database running with spatial extensions. PostGIS allows us to store the exact GPS coordinates of a violation as a true geometric point (e.g., <em>ST_MakePoint</em>), enabling complex spatial queries (e.g., "Show me all berm failures within 50 meters of Pit A").</li>
+                <li><strong>Psycopg2:</strong> A robust PostgreSQL adapter for Python used to parse the Phase 2 and Phase 3 JSON outputs and execute secure, parameterized SQL inserts into the audit database.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>Phase 5: Geotechnical Stability (Slopes & Volumes)</h2>
+    <ul>
+        <li><strong>Goal:</strong> Monitor volumetric changes (Cut/Fill earthmoving progress) and detect highwall cliff faces that exceed safe angles, posing landslide risks.</li>
+        <li><strong>Technologies Used:</strong>
+            <ul>
+                <li><strong>Raster Differencing (Rasterio):</strong> By dynamically aligning and subtracting the current epoch's DEM from the previous month's DEM, we calculate the exact cubic meters of material extracted (Cut) or dumped (Fill).</li>
+                <li><strong>RANSAC Plane Fitting (Open3D / NumPy):</strong> We partition the dense 3D point cloud into 5x5 meter spatial grids. Within each grid, we use Random Sample Consensus (RANSAC) to mathematically fit a 3D plane to the points, filtering out noise. By calculating the angle between the plane's normal vector and the Z-axis, we extract the exact face angle of the bench. If the angle exceeds the DGMS 60-degree limit, it is flagged as a catastrophic failure risk.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>User Interface: The Compliance Dashboard</h2>
+    <ul>
+        <li><strong>Goal:</strong> Abstract all complex pipeline data into a visual, actionable command center for the Mine Manager.</li>
+        <li><strong>Technologies Used:</strong>
+            <ul>
+                <li><strong>Streamlit:</strong> A rapid web-app framework for Python.</li>
+                <li><strong>Plotly Express:</strong> Used to render the cliff face stability violations in interactive 3D Cartesian scatterplots.</li>
+                <li><strong>Matplotlib:</strong> Used to render the DEM topography in 2D, overlaying glowing red markers precisely at the GPS coordinates where physical safety violations occurred, enabling immediate dispatch of repair bulldozers.</li>
+            </ul>
+        </li>
+    </ul>
+
+</body>
+</html>

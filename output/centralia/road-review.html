@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centralia road identification</title>
+<style>
+:root{color-scheme:light;font:16px/1.55 system-ui,sans-serif;color:#142c38;background:#eff4f4}
+main{max-width:940px;margin:auto;padding:32px 20px 64px}h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.05}
+section{background:white;border:1px solid #c8d8db;border-radius:12px;padding:clamp(14px,4vw,32px);margin:24px 0}
+figure{margin:18px 0}img{max-width:100%;height:auto;border-radius:5px}figcaption{font-size:.9rem;color:#314e5a}
+a{color:#00576b}td,th{text-align:left;padding:.55rem;border-bottom:1px solid #d5e1e3}table{border-collapse:collapse}
+canvas{width:100%;height:auto;background:#dce7e8}
+.review-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:14px 0}
+.review-controls label{display:grid;gap:4px}.review-controls select,.review-controls button{font:inherit;padding:6px}
+</style>
+<main>
+<header>
+<p>Centralia Mine · 2023 aerial survey</p>
+<h1>Automatic road identification</h1>
+<p>Phase 2 locates candidate road surfaces in aerial imagery and traces a centreline without a supplied route. These examples compare its output with boundaries visually traced from the same survey.</p>
+</header>
+<section id="candidate-review">
+<h2>Inspect route candidates</h2>
+<p>Select a route to highlight it. Record how it looks in the photo. Download the CSV to save your decisions, then use Open saved decisions to resume later.</p>
+<div class="review-controls">
+<label>Review order <select id="review-order">
+<option value="length">Longest routes first</option>
+<option value="coverage">Least overlap with earlier routes</option>
+</select></label>
+<label>Route <select id="review-route"></select></label>
+<label>Photo review <select id="review-decision">
+<option value="">Unreviewed</option>
+<option value="visible_road">Follows a visible road</option>
+<option value="needs_correction">Needs correction</option>
+<option value="unclear">Unclear from imagery</option>
+</select></label>
+<button id="review-download" type="button">Download decisions</button>
+<label>Open saved decisions <input type="file" id="review-import" accept=".csv,text/csv"></label>
+</div>
+<p id="review-import-status" role="status"></p>
+<p id="review-progress" aria-live="polite"></p>
+<canvas id="review-map" role="img" aria-label="Centralia aerial image with selected route highlighted in yellow"></canvas>
+</section>
+<section>
+<h2>Refined Phase 2 export</h2>
+<figure><img src="refined_phase2_overlay.png" alt="Actual exported routes over Centralia imagery, with dashed photo reference lines"><figcaption>Cyan shows candidates from the detailed model scores. Green shows candidates from the smoothed scores. Dashed yellow shows the three photo-traced references.</figcaption></figure>
+<p>The exported lines reached 99.6% of the southern route, 79.5% of the curved route, and 61.1% of the dark stretch within 5 m of the photo traces. <a href="phase2_route_export_validation.csv">Open the verified comparison</a> · <a href="refined_candidates.geojson">Open all candidates</a> · <a href="refined_candidates_compact.geojson">Open the 30-line review layer</a></p>
+<p>In the compact review layer, the longest unmatched stretch is 35.9 m on the curved road. The dark road has 50.2 m unmatched across four gaps. <a href="reference_gaps.geojson">Open the gaps in GIS</a></p>
+<p>Ordering by least overlap brings the dark stretch into the first three reviews. The length order surfaces more of the curved route in the first five. Both orders include all 30 candidates. <a href="review_order_comparison.csv">Compare the two review orders</a></p>
+<p>In three crops selected as background, the refined export returned no routes for water or bare ground and one false route through vegetation. <a href="refined_background_controls.png">View the control crops</a> · <a href="refined_background_controls.csv">Read the control results</a></p>
+<p>The optional dark-contrast pass added 55 m of candidate line in the vegetation crop. Water and bare ground remained clear in this test. Use the contrast pass for targeted photo review of dark-road gaps. <a href="dark_contrast_background_benchmark.json">Read the contrast control results</a></p>
+<p>Both exports recovered the full 207 m photo-traced road within 5 m in one crop outside the known training areas. At 2 m, the refined export recovered 97% of the trace and the earlier export recovered 87%. At 1 m, the earlier export recovered more (65% versus 47%). These distances measure agreement with a visual trace of one road. <a href="heldout_metric_benchmark.png">View the crop comparison</a> · <a href="heldout_metric_benchmark.json">Read the metrics</a></p>
+<p>One continuous section of refined route 1 covers the full trace at 5 m. <a href="heldout_candidate_segments.geojson">Open the candidate section clipped to the test crop</a></p>
+<p>A direct Phase 2 run on the same crop with 30 m of surrounding terrain also recovered the full trace at 5 m and 96.8% at 2 m. This run used the imagery and elevation raster as inputs. The photo trace was used for scoring. <a href="crop-run/candidates.geojson">Open detections from the direct run</a> · <a href="crop-run/benchmark_2m.json">Read the 2 m results</a></p>
+<p>Moving the inference tile grid on the same dark-road crop changed 5 m coverage from 29% to 47% across four starting points. Averaging their scores gave 27%. The clear crop stayed at 100% in every run. <a href="tile_origin_benchmark.csv">Compare tile grid results</a></p>
+<p>On that dark road, three rough clicks can guide a continuous candidate. Across 27 combinations of shifting each click up to 3 m north or south, median coverage within 2 m was 75% using image-guided tracing and 50% using straight segments between the same clicks. <a href="dark-crop-run/guided_click_sensitivity.csv">Read the click sensitivity results</a> · <a href="dark-crop-run/guided_comparison.png">See an example trace</a></p>
+</section>
+<section>
+<h2>Southern corridor</h2>
+<figure><img src="reviewed-measurements/measurements.png" alt="Aerial photo of the southern corridor with road edges, centreline and cross-sections"><figcaption>Yellow shows the photo-traced road edges. Cyan shows the supplied centreline. White lines mark the width transects.</figcaption></figure>
+<p>Phase 2 measured widths at 16 stations and calculated 15 grade intervals along the supplied alignment. The width comparison checks raster sampling against the same photo polygon in vector form. Field survey is needed to establish accuracy, and the demo rule outcomes are indeterminate. <a href="reviewed-measurements/measurements.csv">See measured sections</a> · <a href="reviewed-measurements/screening.json">See evidence and rule outcomes</a></p>
+<figure><img src="south-validation/comparison.png" alt="Original aerial photograph beside road predictions from two checkpoints"><figcaption>Green shows agreement with the photo trace, orange shows extra detections, and yellow shows missed road surface.</figcaption></figure>
+<figure><img src="south-validation/phase2_centerline_overlay.png" alt="Cyan inferred centreline and yellow photo-traced edges"><figcaption>The mixed checkpoint put 95% of its reviewed centreline inside the traced road. Its line reached 96% of the reference route within 5 m.</figcaption></figure>
+<p>The mixed checkpoint’s automatic width estimates differed from the photo-traced widths by a median of 7.97 m across 16 paired cross-sections. <a href="south-validation/phase2_width_validation.csv">Compare the cross-sections</a> · <a href="south-validation/phase2_centerline.geojson">Open the candidate centreline</a></p>
+</section>
+<section>
+<h2>Curved corridor</h2>
+<figure><img src="site-calibrated/unet_transfer.png" alt="Predicted mask and photo reference on the curved corridor"><figcaption>The Centralia-only checkpoint put 79% of its reviewed centreline inside the traced road and reached 84% of the reference route within 5 m.</figcaption></figure>
+<p>The 5 m tolerance measures whether a proposed route reaches the reference. DGMS width screening requires independent survey evidence and confirmation of the applicable rules. <a href="route_validation.csv">See results for each checkpoint and corridor</a></p>
+</section>
+<section>
+<h2>Dark road beside the vehicle</h2>
+<p>Across the full scene, the contrast pass raised recovery of the dark stretch from 61% to 95% within 5 m. It kept the 30 original candidates and added 23 across the scene. The southern and curved reference coverage stayed the same. <a href="full_scene_contrast_dark_crop_metrics.json">Compare scores inside the dark-road crop</a> · <a href="full_scene_contrast_candidates.geojson">Open the expanded full-scene candidates</a></p>
+<p>The targeted contrast pass added one candidate covering 99.9% of the 129 m photo trace within 5 m, measured across the expanded layer. <a href="dark-crop-run/review.html">Review the recovered candidate</a></p>
+<p>In the dark-road crop, 99.6% of 500 sampled points on the photo trace were within 5 m of a pixel in the raw road mask. The exported centrelines covered 29% of the trace. Keeping skeleton branches of at least 5 m raised centreline coverage to 64%, while increasing length outside the 5 m reference buffer from 113 m to 187 m. <a href="dark_crop_extraction_audit.csv">Compare export filters</a> · <a href="centerline_branch_audit.csv">Compare branch extraction</a></p>
+<p>Removing narrow connections in the raw mask before tracing improved coverage on the smallest dark-road crop. Its effect changed when the same road was processed with more surrounding terrain. <a href="mask_opening_audit.csv">Compare mask cleanup across crop sizes</a></p>
+<figure><img src="dark-crop-run/guided_review_example.png" alt="Automatic candidate lines leave the dark road while the reviewer-guided line stays close to the yellow photo trace"><figcaption>Cyan shows the candidate line. Dashed yellow is the independent photo trace used for comparison.</figcaption></figure>
+<p>On the same 129 m crop, the automatic run covered 29% of the reference within 5 m. The line guided by three points covered 100% within 5 m and 71% within 2 m. The grade preview contains 13 intervals sampled from the elevation raster and is for terrain screening. <a href="dark-crop-run/guided_review_example.geojson">Open the guided line</a> · <a href="dark-crop-run/guided_review_example_grade.csv">Open the grade preview</a> · <a href="dark-crop-run/guided_review_example_metrics.json">Compare both runs</a></p>
+<p>Phase 2 can export the detailed and smoothed candidate lines in one run. <a href="refined_candidates.geojson">Open the 33 route candidates</a> · <a href="dark_road_full_scene_smoothing.csv">Compare route coverage</a></p>
+<p>The original route missed this 129 m stretch and turned into the surrounding ground. Averaging the original and dark-road model scores recovered 79 m within 5 m of the photo trace, with no candidate line in the marked false-turn area. About 50 m of the traced stretch remained unmatched.</p>
+<figure><img src="dark_road_before_after.png" alt="Original and averaged-model routes along the dark road, with the same yellow reference in both views"><figcaption>Cyan shows candidate lines. Yellow shows the road traced from the aerial image.</figcaption></figure>
+<p>The averaged model covered 69% of the curved reference route within 5 m, compared with 77% for the original model. <a href="dark_road_trial.csv">Missed-stretch results</a> · <a href="dark_road_full_scene.csv">Results across the wider scene</a></p>
+</section>
+<section>
+<h2>False detections</h2>
+<figure><img src="negative_controls.png" alt="Predictions on water, bare ground, vegetation and a road bend"><figcaption>The Centralia-only checkpoint drew a 17.6 m false route through vegetation. The water and bare-ground crops produced no centreline.</figcaption></figure>
+<p>The corridor labels are visual traces. Their operational use by haul trucks remains unconfirmed. <a href="negative_controls.csv">See the control results</a></p>
+</section>
+<footer><p>Imagery source: OSMRE / Surdex / OpenTopography. Cropped and annotated. <a href="https://portal.opentopography.org/raster?opentopoID=OTSDEM.112024.6339.1">Centralia Mine survey</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></footer>
+</main>
+</html>
+<script src="review_routes.js"></script>
+<script src="route-review.js"></script>

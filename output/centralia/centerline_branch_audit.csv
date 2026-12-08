@@ -1,0 +1,9 @@
+scene,method,coverage_pct_at_5m,supported_pct_at_5m,unsupported_m
+dark,add graph branches >= 5 m,64.46,40.63,187.1
+dark,add graph branches >= 12 m,29.31,31.13,153.93
+dark,add graph branches >= 20 m,29.31,30.56,129.42
+dark,add graph branches >= 30 m,28.58,35.64,113.19
+clear,add graph branches >= 5 m,100.0,97.23,10.59
+clear,add graph branches >= 12 m,100.0,100.0,0.0
+clear,add graph branches >= 20 m,100.0,100.0,0.0
+clear,add graph branches >= 30 m,100.0,100.0,0.0

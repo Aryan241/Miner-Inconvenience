@@ -1,9 +1,12 @@
 # Environment
 __pycache__/
 .venv/
+.venv_demo/
 venv/
 env/
 .env
+.codex-build/
+.codex-finalizer/
 
 # Data and Outputs
 data/
@@ -14,6 +17,10 @@ data/
 *.db
 *.json
 *.geojson
+*.pth
+*.joblib
+*.mp4
+~$*
 !config.yaml
 !requirements.txt
 

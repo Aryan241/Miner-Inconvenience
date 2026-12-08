@@ -1,0 +1,5 @@
+scene,predicted_road_fraction,baseline_route_m,route_with_1_5m_clearance_m
+water,0.0,0,0
+bare ground,1.6e-05,0,0
+vegetation,0.002992,17.601480448171483,5.870158802358328
+mixed bend,0.074412,176.19785341784998,167.15179495290488
